@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Link in Bio</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Profile image (optional) -->
+        <img src="profile.jpg" alt="Profile" class="profile">
+
+        <!-- User name -->
+        <h1 id="username">Your Name</h1>
+
+        <p class="bio">My Social Links</p>
+
+        <!-- Social links -->
+        <a id="linkedinLink" class="btn linkedin" target="_blank">LinkedIn</a>
+        <a id="instagramLink" class="btn instagram" target="_blank">Instagram</a>
+        <a id="youtubeLink" class="btn youtube" target="_blank">YouTube</a>
+        <a id="whatsappLink" class="btn whatsapp" target="_blank">WhatsApp</a>
+        <a id="githubLink" class="btn github" target="_blank">GitHub</a>
+        <a id="emailLink" class="btn email" target="_blank">Email</a>
+
+    </div>
+
+    <!-- JavaScript to get data from form.html -->
+    <script>
+    const name = localStorage.getItem("name");
+    const linkedin = localStorage.getItem("linkedin");
+    const instagram = localStorage.getItem("instagram");
+    const youtube = localStorage.getItem("youtube");
+    const whatsapp = localStorage.getItem("whatsapp");
+    const github = localStorage.getItem("github");
+    const email = localStorage.getItem("email");
+
+    if (name) document.getElementById("username").innerText = name;
+
+    if (linkedin) {
+        document.getElementById("linkedinLink").href = linkedin;
+        document.getElementById("linkedinLink").innerText = linkedin;
+    }
+
+    if (instagram) {
+        document.getElementById("instagramLink").href = instagram;
+        document.getElementById("instagramLink").innerText = instagram;
+    }
+
+    if (youtube) {
+        document.getElementById("youtubeLink").href = youtube;
+        document.getElementById("youtubeLink").innerText = youtube;
+    }
+
+    if (whatsapp) {
+        const waLink = "https://wa.me/" + whatsapp;
+        document.getElementById("whatsappLink").href = waLink;
+        document.getElementById("whatsappLink").innerText = waLink;
+    }
+
+    if (github) {
+        document.getElementById("githubLink").href = github;
+        document.getElementById("githubLink").innerText = github;
+    }
+
+    if (email) {
+        const mail = "mailto:" + email;
+        document.getElementById("emailLink").href = mail;
+        document.getElementById("emailLink").innerText = email;
+    }
+</script>
+
+</body>
+</html>
